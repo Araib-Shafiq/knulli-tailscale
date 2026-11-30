@@ -12,6 +12,10 @@ _**Step 2: run this script for auto-installation.**_
 
 _This script will auto select your machine's **architecture** to download specific tailscale files and your **subnet/cidr** so you can access other machines if you route them to your knulli machine._
 
+_**If you want just to connect with your Tailscale then use below script.**_
+
+    curl -L https://raw.githubusercontent.com/Araib-Shafiq/knulli-tailscale/refs/heads/main/install.sh | bash
+
 _**If you want "only subnet to" then use below script.**_
 
     curl -L https://raw.githubusercontent.com/Araib-Shafiq/knulli-tailscale/refs/heads/main/install_subnet.sh | bash
