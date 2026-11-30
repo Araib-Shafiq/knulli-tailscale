@@ -1,13 +1,13 @@
 #!/bin/bash
 
-tailscale_ver="1.98.4"
+tailscale_ver="1.104.7"
 
 echo "......"
 sleep 2
 echo "............."
 sleep 2
 arch=""
-echo "Running Tailscale install script for subnet route..........."
+echo "Running Tailscale install script..........."
 sleep 5
 if [[ "$(uname -m)" == "x86_64" ]]; then
         arch="386"
@@ -64,13 +64,13 @@ esac
 sleep 5
 knulli-services stop tailscale
 echo "Stopping existing tailscale......."
-sleep 5 
+sleep 5
 knulli-services disable tailscale
 echo "Disabling existing tailscale......."
-sleep 5 
+sleep 5
 # Creating temp files
 echo "Creating temp files........"
-sleep 5 
+sleep 5
 rm -rf /userdata/temp
 mkdir -p /userdata/temp
 cd /userdata/temp || exit 1
@@ -106,12 +106,16 @@ if ! ip link show "$INTERFACE" > /dev/null 2>&1; then
     exit 1
 fi
 
-CIDDR=$(ip -o -f inet addr show "$INTERFACE" | awk '{print $4}')
+CIDDR=""
 
-if [ -z "$CIDDR" ]; then
-    echo "Error: No IP address found for interface $INTERFACE." >&2
-    exit 1
-fi
+while [ -z "$CIDDR" ]; do
+    CIDDR=$(ip -o -f inet addr show "$INTERFACE" | awk '{print $4}')
+
+    if [ -z "$CIDDR" ]; then
+        echo "No IP address found on $INTERFACE. Retrying in 5 seconds..."
+        sleep 5
+    fi
+done
 
 IP=$(echo "$CIDDR" | cut -d'/' -f1)
 PREFIX=$(echo "$CIDDR" | cut -d'/' -f2)
@@ -134,7 +138,7 @@ CIDR=$(printf $NETWORK/$PREFIX)
 if [[ "$1" != "start" ]]; then
   exit 0
 fi
-/userdata/tailscale/tailscaled -state /userdata/tailscale/state > /userdata/tailscale/tailscaled.log 2>&1 &/userdata/tailscale/tailscale up --advertise-routes=$CIDR --snat-subnet-routes=false --accept-routes
+/userdata/tailscale/tailscaled -state /userdata/tailscale/state > /userdata/tailscale/tailscaled.log 2>&1 &/userdata/tailscale/tailscale up
 
 EOF
 echo "Creating tun, forwarding ip and saving knulli-overlay....."
