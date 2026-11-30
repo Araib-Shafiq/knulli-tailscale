@@ -201,9 +201,7 @@ echo "if 'Yes' then you have successfully configured tailscale in your knulli ma
 sleep 5
 echo "if 'No' then reboot your machine and run the script again."
 sleep 5
-echo "Go back to tailscale admin console page and click on your newaly added knulli machine and you'll find 'subnets' option waiting to be approved."
-sleep 2
-echo "Approve it, 'Disable Key Expiry' and you are done."
+echo "Go back to tailscale admin console page and 'Disable Key Expiry' and you are done."
 sleep 2
 echo "Your Welcome....."
 sleep 5
